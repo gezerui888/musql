@@ -366,6 +366,13 @@ func wherePlanOrMayChangeToIn(info *whereOrInfo, copied []bool, parentCur []int)
 				same = false
 				break
 			}
+			// Two indexed expressions are one column only when they are one
+			// expression (whereexpr.c:872).
+			if info.subs[j].cursor == t && info.subs[j].column == xnExpr &&
+				pcxCompare(info.subs[j].xpr, info.subs[k].xpr, -1) > 0 {
+				same = false
+				break
+			}
 		}
 		if same {
 			return true
